@@ -1,0 +1,261 @@
+
+.emergency-page {
+  color: #F2F7FF;
+  width: 100%;
+  padding: 20px;
+  font-family: "Inter", sans-serif;
+}
+
+.emergency-heading {
+  margin-bottom: 28px;
+}
+
+.emergency-heading h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.emergency-heading p {
+  color: #9CB2CC;
+  font-size: 14px;
+}
+
+.emergency-section {
+  margin-bottom: 24px;
+}
+
+.emergency-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.emergency-status-card,
+.notification-card,
+.sos-alert-card,
+.message-history-item {
+  background: rgba(10, 34, 58, 0.85);
+  border: 1px solid rgba(0, 217, 245, 0.18);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: 0.2s ease;
+}
+
+.emergency-status-card:hover,
+.notification-card:hover,
+.sos-alert-card:hover,
+.message-history-item:hover {
+  border-color: #00D9F5;
+  box-shadow: 0 0 15px rgba(0, 217, 245, 0.12);
+}
+
+.emergency-status-card > svg {
+  color: #FF4D5A;
+}
+
+.emergency-status-card h3 {
+  color: #FF4D5A;
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.emergency-status-card p,
+.notification-card p,
+.sos-alert-details p,
+.message-history-details p {
+  color: #9CB2CC;
+  font-size: 14px;
+}
+
+.notification-card > svg {
+  color: #00D9F5;
+  flex-shrink: 0;
+}
+
+.notification-card h3 {
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.notification-card span,
+.sos-alert-details span,
+.message-history-details span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #9CB2CC;
+  font-size: 12px;
+  margin-top: 9px;
+}
+
+.sos-alert-list,
+.message-history {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sos-alert-card {
+  border-left: 4px solid #FF4D5A;
+}
+
+.sos-alert-icon {
+  color: #FF4D5A;
+  flex-shrink: 0;
+}
+
+.sos-alert-details,
+.message-history-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.sos-alert-details h3,
+.message-history-details h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.alert-indicators {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.priority-indicators {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: rgba(10, 34, 58, 0.85);
+  border: 1px solid rgba(0, 217, 245, 0.18);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.priority-badge,
+.alert-active,
+.alert-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.priority-high {
+  background: rgba(255, 77, 90, 0.15);
+  color: #FF4D5A;
+}
+
+.priority-medium {
+  background: rgba(255, 173, 66, 0.15);
+  color: #FFAD42;
+}
+
+.priority-low {
+  background: rgba(0, 217, 245, 0.12);
+  color: #00D9F5;
+}
+
+.alert-active,
+.status-active {
+  background: rgba(255, 77, 90, 0.15);
+  color: #FF4D5A;
+}
+
+.status-resolved {
+  background: rgba(0, 230, 138, 0.12);
+  color: #00E68A;
+}
+
+.alert-status-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.alert-status-list > div {
+  background: rgba(10, 34, 58, 0.85);
+  border: 1px solid rgba(0, 217, 245, 0.18);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.alert-status-list > div:first-child svg {
+  color: #FF4D5A;
+}
+
+.alert-status-list > div:last-child svg {
+  color: #00E68A;
+}
+
+.alert-status-list span {
+  color: #9CB2CC;
+  flex: 1;
+  font-size: 14px;
+}
+
+.alert-status-list strong {
+  font-size: 20px;
+}
+
+.message-history-item {
+  justify-content: space-between;
+}
+
+.demo-disclaimer {
+  color: #9CB2CC;
+  font-size: 12px;
+  text-align: center;
+  margin: 25px 0 10px;
+}
+
+@media (max-width: 768px) {
+  .emergency-page {
+    padding: 14px;
+  }
+
+  .emergency-heading h1 {
+    font-size: 22px;
+  }
+
+  .sos-alert-card,
+  .message-history-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .alert-indicators {
+    width: 100%;
+  }
+
+  .alert-status-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .emergency-status-card,
+  .notification-card {
+    padding: 15px;
+  }
+
+  .priority-indicators {
+    gap: 8px;
+    padding: 14px;
+  }
+}
