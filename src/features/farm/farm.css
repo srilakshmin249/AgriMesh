@@ -257,3 +257,41 @@
   font-size: 12px;
   margin-top: 20px;
 }
+
+/* Soil Moisture Alerts */
+.soil-alert-card {
+  padding: 22px;
+  margin-top: 24px;
+  border-radius: 16px;
+  background: #0A223A;
+  border: 1px solid #173A56;
+}
+
+.soil-alert-card h3 {
+  color: #F2F7FF;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.soil-alert-card p {
+  color: #9CB2CC;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.soil-alert-card strong {
+  color: #F2F7FF;
+  font-size: 14px;
+}
+
+.alert-low {
+  border-left: 4px solid #FF4D5A;
+}
+
+.alert-moderate {
+  border-left: 4px solid #00D9F5;
+}
+
+.alert-high {
+  border-left: 4px solid #00E68A;
+}
