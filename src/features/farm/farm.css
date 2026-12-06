@@ -122,3 +122,138 @@
     font-size: 24px;
   }
 }
+
+
+/* Soil Moisture Gauge */
+
+.moisture-gauge-card {
+  background: #0A223A;
+  border: 1px solid #173A56;
+  border-radius: 16px;
+  padding: 25px;
+  text-align: center;
+}
+
+.moisture-gauge-card h3 {
+  color: #F2F7FF;
+  margin-bottom: 25px;
+}
+
+.moisture-gauge {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.moisture-gauge-inner {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: #071D33;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.moisture-gauge-inner h2 {
+  color: #00D9F5;
+  font-size: 38px;
+  margin: 0;
+}
+
+.moisture-gauge-inner span {
+  color: #9CB2CC;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.moisture-gauge-status {
+  color: #00E68A;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+/* Irrigation Control */
+
+.irrigation-card {
+  background: #0A223A;
+  border: 1px solid #173A56;
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 24px;
+  text-align: center;
+}
+
+.irrigation-card h2 {
+  color: #F2F7FF;
+  font-size: 22px;
+}
+
+.irrigation-description {
+  color: #9CB2CC;
+  font-size: 14px;
+}
+
+.irrigation-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.irrigation-status h3 {
+  color: #F2F7FF;
+  font-size: 18px;
+}
+
+.irrigation-indicator {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+
+.status-on {
+  background: #00E68A;
+  box-shadow: 0 0 12px #00E68A;
+}
+
+.status-off {
+  background: #FF4D5A;
+  box-shadow: 0 0 12px #FF4D5A;
+}
+
+.irrigation-button {
+  padding: 12px 32px;
+  border: none;
+  border-radius: 8px;
+  color: #031426;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.button-start {
+  background: #00E68A;
+}
+
+.button-stop {
+  background: #FF4D5A;
+}
+
+.irrigation-button:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.irrigation-note {
+  color: #9CB2CC;
+  font-size: 12px;
+  margin-top: 20px;
+}

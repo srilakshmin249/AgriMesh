@@ -20,6 +20,12 @@ function FarmPage() {
           <p>Current moisture level</p>
         </div>
 
+        <div className="farm-gauge-section">
+  <SoilMoistureGauge value={farmData.soilMoisture} />
+</div>
+
+<IrrigationControl />
+
         <div className="farm-card">
           <h3>Irrigation Status</h3>
           <h2>{farmData.irrigationStatus}</h2>
@@ -57,3 +63,7 @@ function FarmPage() {
 }
 
 export default FarmPage;
+
+import SoilMoistureGauge from "./components/SoilMoistureGauge";
+
+import IrrigationControl from "./components/IrrigationControl";
