@@ -295,3 +295,44 @@
 .alert-high {
   border-left: 4px solid #00E68A;
 }
+
+/* Sensor Node Connectivity */
+.node-connectivity-card {
+  background: #0A223A;
+  border: 1px solid #173A56;
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 24px;
+}
+
+.node-connectivity-card h2 {
+  color: #F2F7FF;
+  font-size: 22px;
+  margin-bottom: 22px;
+}
+
+.node-details {
+  padding: 14px 0;
+  border-bottom: 1px solid #173A56;
+}
+
+.node-details p {
+  color: #9CB2CC;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.node-details h3 {
+  color: #F2F7FF;
+  font-size: 16px;
+}
+
+.node-details .node-online {
+  color: #00E68A;
+}
+
+.node-demo-note {
+  color: #9CB2CC;
+  font-size: 12px;
+  margin-top: 20px;
+}

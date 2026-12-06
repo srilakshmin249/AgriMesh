@@ -28,6 +28,8 @@ function FarmPage() {
 
 <IrrigationControl />
 
+<NodeConnectivity />
+
         <div className="farm-card">
           <h3>Irrigation Status</h3>
           <h2>{farmData.irrigationStatus}</h2>
@@ -71,3 +73,5 @@ import SoilMoistureGauge from "./components/SoilMoistureGauge";
 import IrrigationControl from "./components/IrrigationControl";
 
 import SoilMoistureAlert from "./components/SoilMoistureAlert";
+
+import NodeConnectivity from "./components/NodeConnectivity";
