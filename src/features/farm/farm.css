@@ -609,3 +609,70 @@
 .recommendation-high {
   border-left: 4px solid #FFAD42;
 }
+
+/* Farm Reports */
+.farm-reports-card {
+  background: #0A223A;
+  border: 1px solid #173A56;
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 24px;
+}
+
+.farm-reports-card h2 {
+  color: #F2F7FF;
+  font-size: 22px;
+}
+
+.reports-subtitle {
+  color: #9CB2CC;
+  font-size: 14px;
+  margin: 8px 0 24px;
+}
+
+.reports-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.report-item {
+  background: #071D33;
+  border: 1px solid #173A56;
+  border-radius: 12px;
+  padding: 18px;
+  min-width: 0;
+}
+
+.report-item span {
+  color: #9CB2CC;
+  font-size: 13px;
+}
+
+.report-item h3 {
+  color: #00D9F5;
+  font-size: 22px;
+  margin-top: 12px;
+}
+
+.download-report-button {
+  background: #00D9F5;
+  color: #031426;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 22px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 24px;
+}
+
+.download-report-button:hover {
+  opacity: 0.85;
+}
+
+.reports-demo-note {
+  color: #9CB2CC;
+  font-size: 12px;
+  margin-top: 18px;
+}
