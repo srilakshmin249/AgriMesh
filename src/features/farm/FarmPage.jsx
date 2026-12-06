@@ -1,0 +1,59 @@
+import React from "react";
+import { farmData, soilMoistureHistory } from "./farmData";
+import "./farm.css";
+
+function FarmPage() {
+  return (
+    <div className="farm-dashboard">
+      <div className="farm-header">
+        <div>
+          <h1>Farm Management</h1>
+          <p>Monitor your farm through AgriMesh</p>
+        </div>
+        <span className="demo-badge">DEMO DATA</span>
+      </div>
+
+      <div className="farm-overview">
+        <div className="farm-card">
+          <h3>Soil Moisture</h3>
+          <h2>{farmData.soilMoisture}%</h2>
+          <p>Current moisture level</p>
+        </div>
+
+        <div className="farm-card">
+          <h3>Irrigation Status</h3>
+          <h2>{farmData.irrigationStatus}</h2>
+          <p>Current irrigation state</p>
+        </div>
+
+        <div className="farm-card">
+          <h3>Sensor Node</h3>
+          <h2>{farmData.nodeId}</h2>
+          <p>Farm monitoring node</p>
+        </div>
+
+        <div className="farm-card">
+          <h3>Last Updated</h3>
+          <h2>{farmData.lastUpdated}</h2>
+          <p>Latest demo reading</p>
+        </div>
+      </div>
+
+      <div className="farm-card farm-history">
+        <h2>Soil Moisture History</h2>
+
+        {soilMoistureHistory.map((item) => (
+          <div className="history-row" key={item.time}>
+            <span>{item.time}</span>
+            <div className="history-bar">
+              <div style={{ width: `${item.moisture}%` }} />
+            </div>
+            <strong>{item.moisture}%</strong>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default FarmPage;
