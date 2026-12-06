@@ -30,6 +30,10 @@ function FarmPage() {
 
 <NodeConnectivity />
 
+<FarmActivityLog />
+
+<LiveSensorData data={null} />
+
         <div className="farm-card">
           <h3>Irrigation Status</h3>
           <h2>{farmData.irrigationStatus}</h2>
@@ -75,3 +79,7 @@ import IrrigationControl from "./components/IrrigationControl";
 import SoilMoistureAlert from "./components/SoilMoistureAlert";
 
 import NodeConnectivity from "./components/NodeConnectivity";
+
+import LiveSensorData from "./components/LiveSensorData";
+
+import FarmActivityLog from "./components/FarmActivityLog";

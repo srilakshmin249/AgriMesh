@@ -336,3 +336,81 @@
   font-size: 12px;
   margin-top: 20px;
 }
+
+/* Farm Activity Log */
+.activity-log-card {
+  background: #0A223A;
+  border: 1px solid #173A56;
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 24px;
+}
+
+.activity-log-card h2 {
+  color: #F2F7FF;
+  font-size: 22px;
+}
+
+.activity-subtitle {
+  color: #9CB2CC;
+  font-size: 14px;
+  margin: 8px 0 24px;
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.activity-item {
+  display: flex;
+  gap: 15px;
+  padding: 16px 0;
+  border-bottom: 1px solid #173A56;
+}
+
+.activity-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.activity-dot.irrigation {
+  background: #00E68A;
+}
+
+.activity-dot.sensor {
+  background: #00D9F5;
+}
+
+.activity-dot.node {
+  background: #168BFF;
+}
+
+.activity-dot.alert {
+  background: #FFAD42;
+}
+
+.activity-content h3 {
+  color: #F2F7FF;
+  font-size: 15px;
+}
+
+.activity-content p {
+  color: #9CB2CC;
+  font-size: 13px;
+  margin: 6px 0;
+}
+
+.activity-content span {
+  color: #00D9F5;
+  font-size: 12px;
+}
+
+.activity-demo-note {
+  color: #9CB2CC;
+  font-size: 12px;
+  margin-top: 18px;
+}
