@@ -36,6 +36,8 @@ function FarmPage() {
 
 <FarmZoneManagement />
 
+<CropSoilRecommendations moisture={farmData.soilMoisture} />
+
 <LiveSensorData data={null} />
 
         <div className="farm-card">
@@ -91,3 +93,5 @@ import FarmActivityLog from "./components/FarmActivityLog";
 import WeatherMonitoring from "./components/WeatherMonitoring";
 
 import FarmZoneManagement from "./components/FarmZoneManagement";
+
+import CropSoilRecommendations from "./components/CropSoilRecommendations";
