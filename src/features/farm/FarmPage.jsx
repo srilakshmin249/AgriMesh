@@ -34,6 +34,8 @@ function FarmPage() {
 
 <WeatherMonitoring />
 
+<FarmZoneManagement />
+
 <LiveSensorData data={null} />
 
         <div className="farm-card">
@@ -87,3 +89,5 @@ import LiveSensorData from "./components/LiveSensorData";
 import FarmActivityLog from "./components/FarmActivityLog";
 
 import WeatherMonitoring from "./components/WeatherMonitoring";
+
+import FarmZoneManagement from "./components/FarmZoneManagement";

@@ -470,3 +470,83 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Farm Zone Management */
+.farm-zone-section {
+  background: #0A223A;
+  border: 1px solid #173A56;
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 24px;
+}
+
+.farm-zone-section h2 {
+  color: #F2F7FF;
+  font-size: 22px;
+}
+
+.zone-subtitle {
+  color: #9CB2CC;
+  font-size: 14px;
+  margin: 8px 0 24px;
+}
+
+.farm-zone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.farm-zone-card {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.farm-zone-card {
+  background: #071D33;
+  border: 1px solid #173A56;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.farm-zone-card h3 {
+  color: #00D9F5;
+  font-size: 18px;
+  margin-bottom: 18px;
+}
+
+.zone-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid #173A56;
+}
+
+.zone-detail span {
+  color: #9CB2CC;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  white-space: nowrap;
+}
+
+.zone-detail strong {
+  color: #F2F7FF;
+  font-size: 13px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.zone-demo-note {
+  color: #9CB2CC;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+@media (max-width: 800px) {
+  .farm-zone-grid {
+    grid-template-columns: 1fr;
+  }
+}
