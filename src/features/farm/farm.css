@@ -414,3 +414,59 @@
   font-size: 12px;
   margin-top: 18px;
 }
+
+/* Weather Monitoring */
+.weather-card {
+  background: #0A223A;
+  border: 1px solid #173A56;
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 24px;
+}
+
+.weather-card h2 {
+  color: #F2F7FF;
+  font-size: 22px;
+}
+
+.weather-subtitle {
+  color: #9CB2CC;
+  font-size: 14px;
+  margin: 8px 0 24px;
+}
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.weather-item {
+  background: #071D33;
+  border: 1px solid #173A56;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.weather-item span {
+  color: #9CB2CC;
+  font-size: 13px;
+}
+
+.weather-item h3 {
+  color: #00D9F5;
+  font-size: 20px;
+  margin-top: 10px;
+}
+
+.weather-demo-note {
+  color: #9CB2CC;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  .weather-grid {
+    grid-template-columns: 1fr;
+  }
+}
