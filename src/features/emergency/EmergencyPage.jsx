@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import { emergencyMessages } from "./emergencyData";
+import { emergencySensorData } from "./emergencySensorData";
 import "./emergency.css";
 
 function EmergencyPage() {
@@ -147,6 +148,48 @@ function EmergencyPage() {
             <CheckCircle size={20} />
             <span>Resolved Alerts</span>
             <strong>{resolvedAlerts.length}</strong>
+          </div>
+        </div>
+      </section>
+      
+      {/* Water Tank Detection */}
+      <section className="emergency-section">
+        <h2>Water Tank Monitoring</h2>
+
+        <div className={`notification-card ${
+  emergencySensorData.waterTank.status === "FULL" ? "sensor-alert" : ""
+}`}>
+          <Radio size={24} />
+
+          <div>
+            <h3>Ultrasonic Sensor</h3>
+
+            {emergencySensorData.waterTank.status === "FULL" ? (
+              <p>WATER TANK FULL - Please stop filling the tank.</p>
+            ) : (
+              <p>Water tank is not full.</p>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Flame Detection */}
+      <section className="emergency-section">
+        <h2>Flame Detection</h2>
+
+        <div className={`notification-card ${
+  emergencySensorData.flameDetection.status === "FLAME_DETECTED" ? "sensor-alert" : ""
+}`}>
+          <ShieldAlert size={24} />
+
+          <div>
+            <h3>Flame Sensor</h3>
+
+            {emergencySensorData.flameDetection.status === "FLAME_DETECTED" ? (
+              <p>WARNING: Possible flame detected. Check the area safely.</p>
+            ) : (
+              <p>No flame detected.</p>
+            )}
           </div>
         </div>
       </section>

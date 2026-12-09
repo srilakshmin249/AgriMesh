@@ -259,3 +259,8 @@
     padding: 14px;
   }
 }
+.sensor-alert {
+  border: 1px solid #FF4D5A;
+  border-left: 4px solid #FF4D5A;
+  box-shadow: 0 0 15px rgba(255, 77, 90, 0.15);
+}
