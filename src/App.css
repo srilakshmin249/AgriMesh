@@ -1,42 +1,81 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+
+.app-container {
+  min-height: 100vh;
+  width: 100%;
+  background: #071827;
+  color: #F2F7FF;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.app-header {
+  width: 100%;
+  padding: 20px 28px;
+  background: #0A223A;
+  border-bottom: 1px solid rgba(0, 217, 245, 0.2);
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+.app-brand h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #00D9F5;
+}
+
+.app-brand p {
+  margin: 5px 0 18px;
+  color: #9CB2CC;
+  font-size: 13px;
+}
+
+.app-navigation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nav-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border: 1px solid rgba(0, 217, 245, 0.2);
+  border-radius: 9px;
+  background: transparent;
+  color: #B8C9DA;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.nav-button:hover {
+  background: rgba(0, 217, 245, 0.08);
+  color: #FFFFFF;
+}
+
+.nav-button.active {
+  background: rgba(0, 217, 245, 0.15);
+  border-color: #00D9F5;
+  color: #00D9F5;
+}
+
+.app-main {
+  width: 100%;
+  min-height: calc(100vh - 130px);
+}
+
+@media (max-width: 600px) {
+  .app-header {
+    padding: 16px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .app-navigation {
+    gap: 8px;
   }
-}
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+  .nav-button {
+    padding: 9px 12px;
+    font-size: 12px;
   }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
 }
