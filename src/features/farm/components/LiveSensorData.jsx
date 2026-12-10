@@ -1,3 +1,4 @@
+
 function LiveSensorData({ data }) {
   if (!data) {
     return (
@@ -12,27 +13,50 @@ function LiveSensorData({ data }) {
     <div className="live-sensor-card">
       <h2>Live Sensor Data</h2>
 
+      <h3>Field Node (NODE_A)</h3>
+
       <div className="live-sensor-item">
-        <span>Node ID</span>
-        <strong>{data.node_id ?? "N/A"}</strong>
+        <span>Connection</span>
+        <strong>{data.node1?.status ?? "N/A"}</strong>
       </div>
 
       <div className="live-sensor-item">
-        <span>Soil Moisture</span>
+        <span>Soil Moisture (Raw ADC)</span>
+        <strong>{data.node1?.soil_moisture_raw ?? "N/A"}</strong>
+      </div>
+
+      <div className="live-sensor-item">
+        <span>Temperature</span>
         <strong>
-          {data.soil_moisture ?? "N/A"}
-          {data.soil_moisture != null ? "%" : ""}
+          {data.node1?.temperature != null
+            ? `${data.node1.temperature} °C`
+            : "N/A"}
         </strong>
       </div>
 
       <div className="live-sensor-item">
-        <span>Irrigation Status</span>
-        <strong>{data.irrigation_status ?? "N/A"}</strong>
+        <span>Humidity</span>
+        <strong>
+          {data.node1?.humidity != null
+            ? `${data.node1.humidity} %`
+            : "N/A"}
+        </strong>
+      </div>
+
+      <h3>Hazard Node (NODE_B)</h3>
+
+      <div className="live-sensor-item">
+        <span>Flame Sensor</span>
+        <strong>{data.node2?.flame ?? "N/A"}</strong>
       </div>
 
       <div className="live-sensor-item">
-        <span>Last Received</span>
-        <strong>{data.timestamp ?? "N/A"}</strong>
+        <span>Water Distance</span>
+        <strong>
+          {data.node2?.water_distance != null
+            ? `${data.node2.water_distance} cm`
+            : "N/A"}
+        </strong>
       </div>
     </div>
   );

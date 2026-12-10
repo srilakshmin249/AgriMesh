@@ -1,28 +1,32 @@
-function SoilMoistureGauge({ value = 42 }) {
-  const moisture = Math.min(100, Math.max(0, value));
+
+function SoilMoistureGauge({ value }) {
+  const hasReading = value !== null && value !== undefined;
+  const isDry = hasReading && value > 2800;
 
   return (
     <div className="moisture-gauge-card">
-      <h3>Soil Moisture Level</h3>
+      <h3>Soil Moisture Sensor</h3>
 
       <div
         className="moisture-gauge"
         style={{
-          background: `conic-gradient(#00D9F5 ${moisture * 3.6}deg, #173A56 0deg)`
+          background: hasReading
+            ? `conic-gradient(${isDry ? "#FF9F43" : "#00D9F5"} 360deg, #173A56 0deg)`
+            : "#173A56"
         }}
       >
         <div className="moisture-gauge-inner">
-          <h2>{moisture}%</h2>
-          <span>Moisture</span>
+          <h2>{hasReading ? Math.round(value) : "--"}</h2>
+          <span>Raw ADC</span>
         </div>
       </div>
 
       <p className="moisture-gauge-status">
-        {moisture < 30
-          ? "Low moisture"
-          : moisture < 70
-          ? "Moderate moisture"
-          : "High moisture"}
+        {!hasReading
+          ? "Waiting for sensor data"
+          : isDry
+          ? "Dry soil detected"
+          : "Normal soil reading"}
       </p>
     </div>
   );

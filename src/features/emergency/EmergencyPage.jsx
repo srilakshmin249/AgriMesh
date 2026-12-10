@@ -1,48 +1,128 @@
 
+import useFarmData from "../farm/useFarmData";
+
 import {
   Siren,
   Bell,
   ShieldAlert,
-  Clock,
-  MessageSquare,
   CheckCircle,
-  Radio
+  Radio,
+  Droplets,
+  Flame,
+  Thermometer,
+  Sprout
 } from "lucide-react";
 
-import { emergencyMessages } from "./emergencyData";
-import { emergencySensorData } from "./emergencySensorData";
 import "./emergency.css";
 
 function EmergencyPage() {
-  const activeAlerts = emergencyMessages.filter(
-    (item) => item.status === "ACTIVE"
+
+  const { farmData: liveData, loading, error } =
+    useFarmData("/api/sensors", 5000);
+
+  // True only when the backend confirms hardware data
+  const hardwareConnected =
+    liveData?.hardware_connected === true;
+
+  const alerts = liveData?.alerts;
+
+  const liveAlerts = hardwareConnected ? [
+    {
+      id: "sos",
+      title: "SOS EMERGENCY",
+      description: "Physical SOS button activated.",
+      active: alerts?.sos === true,
+      icon: Siren,
+      priority: "HIGH"
+    },
+    {
+      id: "fire",
+      title: "FIRE DETECTED",
+      description: "Flame sensor has detected fire.",
+      active: alerts?.fire === true,
+      icon: Flame,
+      priority: "HIGH"
+    },
+    {
+      id: "high_water",
+      title: "WATER TANK FULL",
+      description: "Water tank overflow risk detected.",
+      active: alerts?.high_water === true,
+      icon: Droplets,
+      priority: "HIGH"
+    },
+    {
+      id: "dry_soil",
+      title: "DRY SOIL",
+      description: "Soil moisture has crossed the dry-soil threshold.",
+      active: alerts?.dry_soil === true,
+      icon: Sprout,
+      priority: "MEDIUM"
+    },
+    {
+      id: "high_temperature",
+      title: "HIGH TEMPERATURE",
+      description: "Temperature has crossed the alert threshold.",
+      active: alerts?.high_temperature === true,
+      icon: Thermometer,
+      priority: "HIGH"
+    }
+  ] : [];
+
+  const activeAlerts = liveAlerts.filter(
+    alert => alert.active
   );
 
-  const resolvedAlerts = emergencyMessages.filter(
-    (item) => item.status === "RESOLVED"
-  );
+  const emergencyStatus = !hardwareConnected
+    ? "WAITING FOR HARDWARE"
+    : activeAlerts.length > 0
+      ? "ACTIVE"
+      : "STANDBY";
 
-  const latestMessage = emergencyMessages[emergencyMessages.length - 1];
-
-  const emergencyStatus =
-    activeAlerts.length > 0 ? "ACTIVE" : "STANDBY";
-
-  const formatTimestamp = (timestamp) => {
-    return new Date(timestamp).toLocaleString();
-  };
+  const waterDistance = liveData?.node2?.water_distance;
+  const flameStatus = liveData?.node2?.flame;
+  const buzzerStatus = liveData?.buzzer;
 
   return (
     <div className="emergency-page">
 
-      {/* Page Heading */}
+      {/* Heading */}
       <div className="emergency-heading">
         <div>
           <h1>Emergency Communication</h1>
-          <p>Monitor SOS alerts and emergency messages</p>
+          <p>
+            Live emergency alerts and hazard monitoring
+          </p>
         </div>
       </div>
 
-      {/* Emergency Mode Status */}
+      {/* Connection Status */}
+      <section className="emergency-section">
+        <h2>Hardware Connection</h2>
+
+        <div className="notification-card">
+          <Radio size={24} />
+
+          <div>
+            <h3>
+              {hardwareConnected
+                ? "Gateway Connected"
+                : "Waiting for Live Hardware Data"}
+            </h3>
+
+            <p>
+              {hardwareConnected
+                ? "Receiving monitoring reports from the ESP32 gateway."
+                : "Emergency alerts will appear here when hardware data is received."}
+            </p>
+
+            {loading && <p>Connecting to API...</p>}
+            {error && <p>API error: {error}</p>}
+          </div>
+        </div>
+      </section>
+
+      {/* Emergency Status */}
       <section className="emergency-section">
         <h2>Emergency Mode Status</h2>
 
@@ -51,188 +131,180 @@ function EmergencyPage() {
 
           <div>
             <h3>{emergencyStatus}</h3>
-            <p>Based on simulated emergency alerts</p>
+
+            <p>
+              {!hardwareConnected
+                ? "Live hardware status is not available."
+                : activeAlerts.length > 0
+                  ? `${activeAlerts.length} active hardware alert(s) detected.`
+                  : "No active hardware alerts detected."}
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Emergency Notification Interface */}
+      {/* Live Alert List */}
       <section className="emergency-section">
-        <h2>Emergency Notifications</h2>
+        <h2>Live Emergency Alerts</h2>
+
+        <div className="sos-alert-list">
+
+          {!hardwareConnected ? (
+            <p>
+              No live alerts available. Waiting for ESP32 data.
+            </p>
+          ) : activeAlerts.length === 0 ? (
+            <p>No active emergency alerts.</p>
+          ) : (
+            activeAlerts.map(alert => {
+              const AlertIcon = alert.icon;
+
+              return (
+                <div
+                  className="sos-alert-card sensor-alert"
+                  key={alert.id}
+                >
+                  <div className="sos-alert-icon">
+                    <AlertIcon size={26} />
+                  </div>
+
+                  <div className="sos-alert-details">
+                    <h3>{alert.title}</h3>
+                    <p>{alert.description}</p>
+                    <span>
+                      <Radio size={14} />
+                      Live hardware alert
+                    </span>
+                  </div>
+
+                  <div className="alert-indicators">
+                    <span className="priority-badge priority-high">
+                      {alert.priority}
+                    </span>
+
+                    <span className="alert-active">
+                      ACTIVE
+                    </span>
+                  </div>
+                </div>
+              );
+            })
+          )}
+
+        </div>
+      </section>
+
+      {/* Alert Summary */}
+      <section className="emergency-section">
+        <h2>Alert Status</h2>
+
+        <div className="alert-status-list">
+
+          <div>
+            <Radio size={20} />
+            <span>Active Hardware Alerts</span>
+            <strong>
+              {hardwareConnected ? activeAlerts.length : "--"}
+            </strong>
+          </div>
+
+          <div>
+            <CheckCircle size={20} />
+            <span>Inactive Hardware Alerts</span>
+            <strong>
+              {hardwareConnected
+                ? liveAlerts.length - activeAlerts.length
+                : "--"}
+            </strong>
+          </div>
+
+        </div>
+      </section>
+
+      {/* Buzzer */}
+      <section className="emergency-section">
+        <h2>Buzzer Status</h2>
 
         <div className="notification-card">
           <Bell size={24} />
 
           <div>
-            <h3>Latest Emergency Message</h3>
+            <h3>
+              {hardwareConnected
+                ? buzzerStatus ?? "Status unavailable"
+                : "Waiting for hardware"}
+            </h3>
 
-            {latestMessage ? (
-              <>
-                <p>{latestMessage.message}</p>
-                <span>
-                  {latestMessage.node_id} ·{" "}
-                  {formatTimestamp(latestMessage.timestamp)}
-                </span>
-              </>
-            ) : (
-              <p>No emergency messages available.</p>
-            )}
+            <p>
+              Buzzer status reported by the ESP32 gateway.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* SOS Alert Display */}
-      <section className="emergency-section">
-        <h2>SOS Alerts</h2>
-
-        <div className="sos-alert-list">
-          {activeAlerts.length > 0 ? (
-            activeAlerts.map((alert, index) => (
-              <div className="sos-alert-card" key={`${alert.node_id}-${index}`}>
-
-                <div className="sos-alert-icon">
-                  <Siren size={26} />
-                </div>
-
-                <div className="sos-alert-details">
-                  <h3>{alert.node_id}</h3>
-                  <p>{alert.message}</p>
-
-                  <span>
-                    <Clock size={14} />
-                    {formatTimestamp(alert.timestamp)}
-                  </span>
-                </div>
-
-                <div className="alert-indicators">
-                  <span className={`priority-badge priority-${alert.priority.toLowerCase()}`}>
-                    {alert.priority}
-                  </span>
-
-                  <span className="alert-active">
-                    {alert.status}
-                  </span>
-                </div>
-
-              </div>
-            ))
-          ) : (
-            <p>No active SOS alerts.</p>
-          )}
-        </div>
-      </section>
-
-      {/* Alert Priority Indicators */}
-      <section className="emergency-section">
-        <h2>Alert Priority Indicators</h2>
-
-        <div className="priority-indicators">
-          <span className="priority-badge priority-high">HIGH</span>
-          <span className="priority-badge priority-medium">MEDIUM</span>
-          <span className="priority-badge priority-low">LOW</span>
-        </div>
-      </section>
-
-      {/* Alert Status */}
-      <section className="emergency-section">
-        <h2>Alert Status</h2>
-
-        <div className="alert-status-list">
-          <div>
-            <Radio size={20} />
-            <span>Active Alerts</span>
-            <strong>{activeAlerts.length}</strong>
-          </div>
-
-          <div>
-            <CheckCircle size={20} />
-            <span>Resolved Alerts</span>
-            <strong>{resolvedAlerts.length}</strong>
-          </div>
-        </div>
-      </section>
-      
-      {/* Water Tank Detection */}
+      {/* Water Level */}
       <section className="emergency-section">
         <h2>Water Tank Monitoring</h2>
 
         <div className={`notification-card ${
-  emergencySensorData.waterTank.status === "FULL" ? "sensor-alert" : ""
-}`}>
-          <Radio size={24} />
+          hardwareConnected && alerts?.high_water
+            ? "sensor-alert"
+            : ""
+        }`}>
+          <Droplets size={24} />
 
           <div>
             <h3>Ultrasonic Sensor</h3>
 
-            {emergencySensorData.waterTank.status === "FULL" ? (
-              <p>WATER TANK FULL - Please stop filling the tank.</p>
+            {!hardwareConnected ? (
+              <p>Waiting for live water sensor data.</p>
+            ) : waterDistance == null || waterDistance <= 0 ? (
+              <p>Water distance unavailable.</p>
             ) : (
-              <p>Water tank is not full.</p>
+              <>
+                <p>Water distance: {waterDistance} cm</p>
+
+                <p>
+                  {alerts?.high_water
+                    ? "WARNING: Tank-full alert detected."
+                    : "Tank-full alert is not active."}
+                </p>
+              </>
             )}
           </div>
         </div>
       </section>
 
-      {/* Flame Detection */}
+      {/* Fire Detection */}
       <section className="emergency-section">
         <h2>Flame Detection</h2>
 
         <div className={`notification-card ${
-  emergencySensorData.flameDetection.status === "FLAME_DETECTED" ? "sensor-alert" : ""
-}`}>
-          <ShieldAlert size={24} />
+          hardwareConnected && alerts?.fire
+            ? "sensor-alert"
+            : ""
+        }`}>
+          <Flame size={24} />
 
           <div>
             <h3>Flame Sensor</h3>
 
-            {emergencySensorData.flameDetection.status === "FLAME_DETECTED" ? (
-              <p>WARNING: Possible flame detected. Check the area safely.</p>
+            {!hardwareConnected ? (
+              <p>Waiting for live flame sensor data.</p>
             ) : (
-              <p>No flame detected.</p>
+              <p>
+                {alerts?.fire
+                  ? "WARNING: Fire detected!"
+                  : `Status: ${flameStatus ?? "Unavailable"}`}
+              </p>
             )}
           </div>
         </div>
       </section>
 
-      {/* Emergency Message History */}
-      <section className="emergency-section">
-        <h2>
-          <MessageSquare size={21} />
-          Emergency Message History
-        </h2>
-
-        <div className="message-history">
-
-          {emergencyMessages.map((item, index) => (
-            <div className="message-history-item" key={`${item.node_id}-${index}`}>
-
-              <div className="message-history-details">
-                <h3>{item.node_id}</h3>
-                <p>{item.message}</p>
-
-                <span>
-                  {formatTimestamp(item.timestamp)}
-                </span>
-              </div>
-
-              <div className="alert-indicators">
-                <span className={`priority-badge priority-${item.priority.toLowerCase()}`}>
-                  {item.priority}
-                </span>
-
-                <span className={`alert-status-badge status-${item.status.toLowerCase()}`}>
-                  {item.status}
-                </span>
-              </div>
-
-            </div>
-          ))}
-
-        </div>
-      </section>
-
       <p className="demo-disclaimer">
-        Demonstration interface – emergency data is simulated.
+        Emergency alerts are generated from ESP32 hardware
+        telemetry. No simulated emergency messages are displayed.
       </p>
 
     </div>

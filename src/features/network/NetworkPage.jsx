@@ -1,14 +1,27 @@
-
+import useFarmData from "../farm/useFarmData";
 import React from "react";
 import NetworkTopology from "./components/NetworkTopology";
-import { nodes, activityLogs } from "./networkData";
+import { nodes } from "./networkData";
 import "./network.css";
 
 function NetworkPage() {
+  const {
+  farmData: liveData,
+  loading,
+  error
+} = useFarmData("/api/sensors", 5000);
   const [search, setSearch] = React.useState("");
   const [filter, setFilter] = React.useState("ALL");
   const [selectedNode, setSelectedNode] = React.useState(null);
-  const [deviceList, setDeviceList] = React.useState(nodes);
+  const hardwareConnected = liveData?.hardware_connected === true;
+
+const deviceList = nodes.map((node) => ({
+  ...node,
+  status:
+    node.node_id === "NODE_C"
+      ? hardwareConnected ? "ONLINE" : "OFFLINE"
+      : hardwareConnected ? "UNKNOWN" : "UNKNOWN",
+}));
   // Search and filter devices
   const filteredNodes = deviceList.filter((node) => {
     const matchesSearch =
@@ -28,18 +41,37 @@ function NetworkPage() {
 const offlineCount = deviceList.filter(
   (node) => node.status === "OFFLINE"
 ).length;
-const toggleDeviceStatus = (nodeId) => {
-  setDeviceList((previousNodes) =>
-    previousNodes.map((node) =>
-      node.node_id === nodeId
-        ? {
-            ...node,
-            status: node.status === "ONLINE" ? "OFFLINE" : "ONLINE",
-          }
-        : node
-    )
-  );
-};
+const unknownCount = deviceList.filter(
+  (node) => node.status === "UNKNOWN"
+).length;
+const activityLogs = [];
+
+if (liveData?.hardware_connected === true && liveData?.node1) {
+  activityLogs.push({
+    id: "farm",
+    message_id: "LIVE-NODE-A",
+    type: "FARM_DATA",
+    sender: "NODE_A",
+    receiver: "NODE_C",
+    time: "Latest report",
+    priority: "NORMAL",
+    status: "RECEIVED",
+  });
+}
+
+if (liveData?.hardware_connected === true && liveData?.node2) {
+  activityLogs.push({
+    id: "hazard",
+    message_id: "LIVE-NODE-B",
+    type: "HAZARD_DATA",
+    sender: "NODE_B",
+    receiver: "NODE_C",
+    time: "Latest report",
+    priority: "NORMAL",
+    status: "RECEIVED",
+  });
+}
+
 
   return (
     <div className="network-page">
@@ -53,9 +85,11 @@ const toggleDeviceStatus = (nodeId) => {
           </p>
         </div>
 
-        <span className="network-live">
-          ● NETWORK ACTIVE
-        </span>
+       <span className="network-live">
+  ● {liveData?.hardware_connected === true
+    ? "GATEWAY CONNECTED"
+    : "GATEWAY DISCONNECTED"}
+</span>
       </div>
 
       {/* Network Statistics */}
@@ -66,6 +100,11 @@ const toggleDeviceStatus = (nodeId) => {
           <h2>{deviceList.length}</h2>
           <p>Registered devices</p>
         </div>
+        <div className="stat-card">
+  <h3>Unverified Nodes</h3>
+  <h2>{unknownCount}</h2>
+  <p>Connection not independently verified</p>
+</div>
 
         <div className="stat-card">
           <h3>Online Nodes</h3>
@@ -82,7 +121,7 @@ const toggleDeviceStatus = (nodeId) => {
         <div className="stat-card">
           <h3>Messages</h3>
           <h2>{activityLogs.length}</h2>
-          <p>Sample activity records</p>
+          <p>Demo records — not live messages</p>
         </div>
 
       </div>
@@ -185,22 +224,7 @@ const toggleDeviceStatus = (nodeId) => {
         </div>
       </div>
 
-      <button
-  className="modal-done"
-  onClick={() => {
-    toggleDeviceStatus(selectedNode.node_id);
-
-    setSelectedNode((previous) => ({
-      ...previous,
-      status:
-        previous.status === "ONLINE" ? "OFFLINE" : "ONLINE",
-    }));
-  }}
->
-  {selectedNode.status === "ONLINE"
-    ? "Set Offline"
-    : "Set Online"}
-</button>
+      
 
 <button
   className="modal-close-action"
@@ -264,8 +288,8 @@ const toggleDeviceStatus = (nodeId) => {
           </span>
 
           <span className={`activity-status ${log.status.toLowerCase()}`}>
-            ● {log.status}
-          </span>
+  ● {log.status === "RECEIVED" ? "LIVE DATA RECEIVED" : log.status}
+</span>
         </div>
 
       </div>

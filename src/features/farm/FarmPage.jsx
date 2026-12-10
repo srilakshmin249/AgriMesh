@@ -1,8 +1,29 @@
+
 import React from "react";
-import { farmData, soilMoistureHistory } from "./farmData";
+import useFarmData from "./useFarmData";
 import "./farm.css";
 
+import SoilMoistureGauge from "./components/SoilMoistureGauge";
+import IrrigationControl from "./components/IrrigationControl";
+import SoilMoistureAlert from "./components/SoilMoistureAlert";
+import NodeConnectivity from "./components/NodeConnectivity";
+import LiveSensorData from "./components/LiveSensorData";
+import FarmActivityLog from "./components/FarmActivityLog";
+import WeatherMonitoring from "./components/WeatherMonitoring";
+import FarmZoneManagement from "./components/FarmZoneManagement";
+import CropSoilRecommendations from "./components/CropSoilRecommendations";
+import FarmReports from "./components/FarmReports";
+
 function FarmPage() {
+  const {
+    farmData: liveData,
+    loading,
+    error
+  } = useFarmData("/api/sensors", 5000);
+
+  const node1 = liveData?.node1;
+  const connected = liveData?.hardware_connected === true;
+
   return (
     <div className="farm-dashboard">
       <div className="farm-header">
@@ -10,92 +31,63 @@ function FarmPage() {
           <h1>Farm Management</h1>
           <p>Monitor your farm through AgriMesh</p>
         </div>
-        <span className="demo-badge">DEMO DATA</span>
+
+        <span className="demo-badge">
+          {connected ? "LIVE HARDWARE DATA" : "WAITING FOR HARDWARE"}
+        </span>
       </div>
+
+      {loading && <p>Loading sensor data...</p>}
+      {error && <p>{error}</p>}
 
       <div className="farm-overview">
         <div className="farm-card">
-          <h3>Soil Moisture</h3>
-          <h2>{farmData.soilMoisture}%</h2>
-          <p>Current moisture level</p>
+          <h3>Soil Moisture (Raw ADC)</h3>
+          <h2>{node1?.soil_moisture_raw ?? "--"}</h2>
+          <p>Live Node 1 reading</p>
         </div>
 
-        <div className="farm-gauge-section">
-  <SoilMoistureGauge value={farmData.soilMoisture} />
-</div>
-
-<SoilMoistureAlert value={farmData.soilMoisture} />
-
-<IrrigationControl />
-
-<NodeConnectivity />
-
-<FarmActivityLog />
-
-<WeatherMonitoring />
-
-<FarmZoneManagement />
-
-<CropSoilRecommendations moisture={farmData.soilMoisture} />
-
-<FarmReports />
-
-<LiveSensorData data={null} />
+        <div className="farm-card">
+          <h3>Temperature</h3>
+          <h2>
+            {node1?.temperature != null
+              ? `${node1.temperature} °C`
+              : "--"}
+          </h2>
+          <p>Live DHT11 reading</p>
+        </div>
 
         <div className="farm-card">
-          <h3>Irrigation Status</h3>
-          <h2>{farmData.irrigationStatus}</h2>
-          <p>Current irrigation state</p>
+          <h3>Humidity</h3>
+          <h2>
+            {node1?.humidity != null
+              ? `${node1.humidity} %`
+              : "--"}
+          </h2>
+          <p>Live DHT11 reading</p>
         </div>
 
         <div className="farm-card">
           <h3>Sensor Node</h3>
-          <h2>{farmData.nodeId}</h2>
-          <p>Farm monitoring node</p>
-        </div>
-
-        <div className="farm-card">
-          <h3>Last Updated</h3>
-          <h2>{farmData.lastUpdated}</h2>
-          <p>Latest demo reading</p>
+          <h2>{connected ? "CONNECTED" : "WAITING"}</h2>
+          <p>Node 1 status</p>
         </div>
       </div>
 
-      <div className="farm-card farm-history">
-        <h2>Soil Moisture History</h2>
+      <SoilMoistureGauge value={node1?.soil_moisture_raw} />
+<SoilMoistureAlert value={node1?.soil_moisture_raw} />
 
-        {soilMoistureHistory.map((item) => (
-          <div className="history-row" key={item.time}>
-            <span>{item.time}</span>
-            <div className="history-bar">
-              <div style={{ width: `${item.moisture}%` }} />
-            </div>
-            <strong>{item.moisture}%</strong>
-          </div>
-        ))}
-      </div>
+      <IrrigationControl />
+      <NodeConnectivity />
+      <FarmActivityLog />
+      <WeatherMonitoring />
+      <FarmZoneManagement />
+      <CropSoilRecommendations moisture={null} />
+      <FarmReports />
+
+      <LiveSensorData data={liveData} />
     </div>
   );
 }
 
 export default FarmPage;
-
-import SoilMoistureGauge from "./components/SoilMoistureGauge";
-
-import IrrigationControl from "./components/IrrigationControl";
-
-import SoilMoistureAlert from "./components/SoilMoistureAlert";
-
-import NodeConnectivity from "./components/NodeConnectivity";
-
-import LiveSensorData from "./components/LiveSensorData";
-
-import FarmActivityLog from "./components/FarmActivityLog";
-
-import WeatherMonitoring from "./components/WeatherMonitoring";
-
-import FarmZoneManagement from "./components/FarmZoneManagement";
-
-import CropSoilRecommendations from "./components/CropSoilRecommendations";
-
-import FarmReports from "./components/FarmReports";
