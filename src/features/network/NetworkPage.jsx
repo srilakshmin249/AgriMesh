@@ -18,10 +18,17 @@ function NetworkPage() {
 const deviceList = nodes.map((node) => ({
   ...node,
   status:
-    node.node_id === "NODE_C"
-      ? hardwareConnected ? "ONLINE" : "OFFLINE"
-      : hardwareConnected ? "UNKNOWN" : "UNKNOWN",
+  node.node_id === "NODE_C"
+    ? hardwareConnected
+      ? "ONLINE"
+      : "OFFLINE"
+    : hardwareConnected
+    ? "REGISTERED"
+    : "UNKNOWN",
 }));
+const registeredNodes = deviceList.filter(
+  (node) => node.status === "REGISTERED"
+).length;
   // Search and filter devices
   const filteredNodes = deviceList.filter((node) => {
     const matchesSearch =
@@ -119,9 +126,9 @@ if (liveData?.hardware_connected === true && liveData?.node2) {
         </div>
 
         <div className="stat-card">
-          <h3>Messages</h3>
+          <h3>Latest Reports</h3>
           <h2>{activityLogs.length}</h2>
-          <p>Demo records — not live messages</p>
+          <p>Latest farm and hazard reports</p>
         </div>
 
       </div>

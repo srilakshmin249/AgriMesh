@@ -1,7 +1,7 @@
 
 function SoilMoistureGauge({ value }) {
   const hasReading = value !== null && value !== undefined;
-  const isDry = hasReading && value > 2800;
+  const isDry = hasReading && value >= 2800;
 
   return (
     <div className="moisture-gauge-card">

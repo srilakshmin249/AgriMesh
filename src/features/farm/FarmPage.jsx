@@ -68,9 +68,9 @@ function FarmPage() {
         </div>
 
         <div className="farm-card">
-          <h3>Sensor Node</h3>
+          <h3>Gateway Connection</h3>
           <h2>{connected ? "CONNECTED" : "WAITING"}</h2>
-          <p>Node 1 status</p>
+          <p>ESP32 Gateway USB Serial Status</p>
         </div>
       </div>
 
