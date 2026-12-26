@@ -1,0 +1,81 @@
+
+.app-container {
+  min-height: 100vh;
+  width: 100%;
+  background: #071827;
+  color: #F2F7FF;
+}
+
+.app-header {
+  width: 100%;
+  padding: 20px 28px;
+  background: #0A223A;
+  border-bottom: 1px solid rgba(0, 217, 245, 0.2);
+}
+
+.app-brand h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #00D9F5;
+}
+
+.app-brand p {
+  margin: 5px 0 18px;
+  color: #9CB2CC;
+  font-size: 13px;
+}
+
+.app-navigation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nav-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border: 1px solid rgba(0, 217, 245, 0.2);
+  border-radius: 9px;
+  background: transparent;
+  color: #B8C9DA;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.nav-button:hover {
+  background: rgba(0, 217, 245, 0.08);
+  color: #FFFFFF;
+}
+
+.nav-button.active {
+  background: rgba(0, 217, 245, 0.15);
+  border-color: #00D9F5;
+  color: #00D9F5;
+}
+
+.app-main {
+  width: 100%;
+  min-height: calc(100vh - 130px);
+}
+
+@media (max-width: 600px) {
+  .app-header {
+    padding: 16px;
+  }
+
+  .app-navigation {
+    gap: 8px;
+  }
+
+  .nav-button {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+}
