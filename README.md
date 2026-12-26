@@ -1,12 +1,41 @@
-# React + Vite
+# AgriMesh
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### Dual-Use Offline Peer-to-Peer Network for Agricultural Telemetry and Rural Disaster Communications
 
-Currently, two official plugins are available:
+AgriMesh is an ESP32-based IoT system designed to support smart agriculture monitoring and rural disaster communication using ESP-NOW wireless communication.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Key Features
 
-## Expanding the ESLint configuration
+- Soil moisture monitoring
+- Temperature and humidity monitoring
+- Flame detection
+- Water-level monitoring
+- SOS and emergency alerts
+- Three-node ESP32 communication architecture
+- Real-time web dashboard for monitoring sensor data
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Technology Stack
+
+- ESP32
+- ESP-NOW
+- Arduino IDE
+- Embedded C/C++
+- Python
+- Flask
+- React.js
+- JavaScript
+- HTML and CSS
+
+## Project Structure
+
+- `src/features/farm` – Farm monitoring dashboard
+- `src/features/network` – Network and device management
+- `src/features/emergency` – Emergency monitoring dashboard
+- `integration` – Python backend and serial communication
+
+## Running the Dashboard
+
+Install dependencies:
+
+```bash
+npm install
